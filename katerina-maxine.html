@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katerina Maxine | Heirloom Jewelry, Made to Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Libre+Caslon+Display&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+   ============================================ */
+:root {
+  --charcoal: #111111;
+  --charcoal-soft: #1a1a1a;
+  --ivory: #f4efe9;
+  --ivory-dark: #ebe4db;
+  --cream: #faf7f3;
+  --gold: #b8965a;
+  --gold-light: #d4b87a;
+  --white: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #5a5550;
+  --text-light: #8a8480;
+  --serif: 'Cormorant Garamond', 'Georgia', serif;
+  --display: 'Libre Caslon Display', 'Georgia', serif;
+  --sans: 'Manrope', 'Helvetica Neue', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--text-primary);
+  background: var(--cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ============================================
+   PRELOADER / THE VEIL
+   ============================================ */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--charcoal);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__logo {
+  width: 180px;
+  opacity: 0;
+  animation: fadeInUp 1s 0.3s forwards;
+}
+
+.preloader__line {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin-top: 24px;
+  animation: expandLine 1.5s 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.preloader__counter {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-top: 16px;
+  opacity: 0;
+  animation: fadeInUp 0.6s 1s forwards;
+}
+
+@keyframes expandLine {
+  to { width: 120px; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.nav.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav.scrolled {
+  background: rgba(244, 239, 233, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 40px;
+  border-bottom: 1px solid rgba(184, 150, 90, 0.12);
+}
+
+.nav.scrolled .nav__logo img {
+  filter: none;
+}
+
+.nav.scrolled .nav__links a {
+  color: var(--text-primary);
+}
+
+.nav.scrolled .nav__cta {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.nav__logo img {
+  height: 36px;
+  filter: brightness(0) invert(1);
+  transition: filter 0.5s;
+}
+
+.nav__links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav__links a {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav__links a:hover::after {
+  width: 100%;
+}
+
+.nav__cta {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 10px 24px;
+  transition: all 0.3s;
+}
+
+.nav__cta:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.nav__mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav__mobile-toggle span {
+  width: 22px;
+  height: 1px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+.nav.scrolled .nav__mobile-toggle span {
+  background: var(--text-primary);
+}
+
+/* ============================================
+   SECTION 1 - HERO
+   ============================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.hero__image-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  animation: heroImageReveal 2s 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes heroImageReveal {
+  to { opacity: 0.7; transform: scale(1); }
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17,17,17,0.4) 0%,
+    rgba(17,17,17,0.15) 40%,
+    rgba(17,17,17,0.5) 100%
+  );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero__subtitle {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeInUp 1s 2.8s forwards;
+}
+
+.hero__title {
+  font-family: var(--display);
+  font-size: clamp(42px, 7vw, 90px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+  margin: 16px 0 8px;
+  opacity: 0;
+  animation: fadeInUp 1s 3s forwards;
+}
+
+.hero__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+
+.hero__tagline {
+  font-family: var(--serif);
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  margin-top: 12px;
+  opacity: 0;
+  animation: fadeInUp 1s 3.3s forwards;
+}
+
+.hero__cta {
+  margin-top: 40px;
+  opacity: 0;
+  animation: fadeInUp 1s 3.6s forwards;
+}
+
+.hero__cta a {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.hero__cta a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s;
+}
+
+.hero__cta a:hover::after {
+  width: 100%;
+}
+
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeInUp 1s 4s forwards;
+}
+
+.hero__scroll-indicator span {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.4; transform: scaleY(0.6); }
+}
+
+/* ============================================
+   SECTION 2 - THE LINEAGE
+   ============================================ */
+.lineage {
+  padding: 140px 0;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.lineage__inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.lineage__images {
+  position: sticky;
+  top: 120px;
+  height: 600px;
+  overflow: hidden;
+}
+
+.lineage__image-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lineage__image-stack img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lineage__image-stack img.active {
+  opacity: 1;
+}
+
+.lineage__text {
+  padding-top: 60px;
+}
+
+.lineage__section-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 40px;
+}
+
+.lineage__heading {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 48px;
+}
+
+.lineage__heading em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.lineage__block {
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lineage__block.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lineage__block-year {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.lineage__block-text {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.lineage__rule {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 40px 0;
+}
+
+.lineage__quote {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding-left: 24px;
+  border-left: 1px solid var(--gold);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lineage__quote.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   SECTION 3 - MADE TO ORDER
+   ============================================ */
+.made-to-order {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+.mto__image {
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.mto__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mto__image.in-view img {
+  transform: scale(1);
+}
+
+.mto__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 60px;
+}
+
+.mto__label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 40px;
+}
+
+.mto__heading {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+}
+
+.mto__heading em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.mto__body {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 440px;
+  margin-bottom: 40px;
+}
+
+.mto__rule {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 32px;
+}
+
+.mto__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.mto__step {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.mto__step-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold);
+  min-width: 20px;
+}
+
+.mto__step-text {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.btn-commission {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
+  padding: 16px 36px;
+  transition: all 0.4s;
+  align-self: flex-start;
+}
+
+.btn-commission:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+/* ============================================
+   SECTION 4 - ELEVATED ESSENTIALS
+   ============================================ */
+.essentials {
+  padding: 140px 0 100px;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.essentials__header {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+
+.essentials__label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.essentials__title {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.essentials__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.essentials__view-all {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  position: relative;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.essentials__view-all::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+}
+
+.products-scroll {
+  display: flex;
+  gap: 32px;
+  padding: 0 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.products-scroll::-webkit-scrollbar { display: none; }
+
+.product-card {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  background: var(--white);
+  transition: transform 0.5s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #f8f6f3;
+}
+
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-card__image img {
+  transform: scale(1.04);
+}
+
+.product-card__image .product-card__img-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.product-card:hover .product-card__image .product-card__img-hover {
+  opacity: 1;
+}
+
+.product-card__info {
+  padding: 20px 20px 24px;
+}
+
+.product-card__name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.product-card__price {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+/* ============================================
+   SECTION 5 - COLLECTIONS
+   ============================================ */
+.collections {
+  padding: 0;
+  background: var(--charcoal);
+  overflow: hidden;
+}
+
+.collections__header {
+  text-align: center;
+  padding: 100px 40px 60px;
+}
+
+.collections__label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.collections__title {
+  font-family: var(--display);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 400;
+  color: var(--white);
+}
+
+.collections__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+
+.collections__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.collection-panel {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.collection-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s;
+  opacity: 0.55;
+}
+
+.collection-panel:hover img {
+  transform: scale(1.06);
+  opacity: 0.85;
+}
+
+.collection-panel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17,17,17,0.7) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  transition: background 0.6s;
+}
+
+.collection-panel:hover .collection-panel__overlay {
+  background: linear-gradient(to top, rgba(17,17,17,0.5) 0%, transparent 70%);
+}
+
+.collection-panel__name {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.collection-panel__count {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s;
+}
+
+.collection-panel:hover .collection-panel__count {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   SECTION 6 - THE ATELIER
+   ============================================ */
+.atelier {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.atelier__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.atelier__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.5s ease;
+}
+
+.atelier__bg img.active {
+  opacity: 0.4;
+}
+
+.atelier__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17,17,17,0.55);
+}
+
+.atelier__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  padding: 100px 40px;
+}
+
+.atelier__label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s 0.1s;
+}
+
+.atelier__heading {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s 0.2s;
+}
+
+.atelier__heading em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+
+.atelier__body {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s 0.35s;
+}
+
+.atelier.in-view .atelier__label,
+.atelier.in-view .atelier__heading,
+.atelier.in-view .atelier__body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   SECTION 7 - PRESS
+   ============================================ */
+.press {
+  padding: 100px 0;
+  background: var(--ivory);
+  text-align: center;
+}
+
+.press__label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 48px;
+}
+
+.press__marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 20px 0;
+}
+
+.press__marquee-inner {
+  display: inline-flex;
+  gap: 80px;
+  align-items: center;
+  animation: marquee 25s linear infinite;
+}
+
+.press__marquee-inner span {
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  color: var(--text-primary);
+  opacity: 0.25;
+  white-space: nowrap;
+}
+
+.press__marquee-inner .dot {
+  font-size: 8px;
+  color: var(--gold);
+  opacity: 1;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   SECTION 8 - EDITORIAL IMAGES
+   ============================================ */
+.editorial {
+  padding: 0;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.editorial__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.editorial__item {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.editorial__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(30%);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.editorial__item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+/* ============================================
+   SECTION 9 - FOOTER / THE INVITATION
+   ============================================ */
+.footer {
+  background: var(--charcoal);
+  padding: 100px 40px 40px;
+  text-align: center;
+}
+
+.footer__logo {
+  width: 200px;
+  margin: 0 auto 40px;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.footer__heading {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 32px;
+}
+
+.footer__email-form {
+  max-width: 380px;
+  margin: 0 auto 60px;
+  position: relative;
+}
+
+.footer__email-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--gold);
+  padding: 12px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--white);
+  outline: none;
+}
+
+.footer__email-input::placeholder {
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.footer__email-submit {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer__email-submit:hover {
+  color: var(--gold-light);
+}
+
+.footer__rule {
+  width: 60px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 auto 40px;
+}
+
+.footer__links {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.footer__links a {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.3s;
+}
+
+.footer__links a:hover {
+  color: var(--gold);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer__copy {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.2);
+}
+
+.footer__location {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .lineage__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .lineage__images {
+    position: relative;
+    top: 0;
+    height: 400px;
+  }
+  
+  .made-to-order {
+    grid-template-columns: 1fr;
+  }
+  
+  .mto__image {
+    min-height: 450px;
+  }
+  
+  .collections__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .editorial__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding: 16px 20px;
+  }
+  
+  .nav.scrolled {
+    padding: 12px 20px;
+  }
+  
+  .nav__links {
+    display: none;
+  }
+  
+  .nav__cta {
+    display: none;
+  }
+  
+  .nav__mobile-toggle {
+    display: flex;
+  }
+  
+  .hero {
+    min-height: 100svh;
+  }
+  
+  .lineage {
+    padding: 80px 0;
+  }
+  
+  .lineage__inner {
+    padding: 0 24px;
+  }
+  
+  .lineage__images {
+    height: 350px;
+  }
+  
+  .lineage__quote {
+    font-size: 22px;
+  }
+  
+  .mto__content {
+    padding: 60px 24px;
+  }
+  
+  .mto__image {
+    min-height: 380px;
+  }
+  
+  .essentials {
+    padding: 80px 0 60px;
+  }
+  
+  .essentials__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0 24px;
+  }
+  
+  .products-scroll {
+    padding: 0 24px;
+    gap: 20px;
+  }
+  
+  .product-card {
+    flex: 0 0 280px;
+  }
+  
+  .collections__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .collection-panel {
+    aspect-ratio: 4/3;
+  }
+  
+  .collection-panel__count {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .editorial__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .footer {
+    padding: 80px 24px 30px;
+  }
+  
+  .footer__links {
+    gap: 20px;
+  }
+  
+  .footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    flex: 0 0 260px;
+  }
+  
+  .lineage__images {
+    height: 280px;
+  }
+  
+  .lineage__block-text {
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   SCROLL REVEAL UTILITY
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ==========================================
+     PRELOADER
+     ========================================== -->
+<div class="preloader" id="preloader">
+  <img class="preloader__logo" src="https://katerinamaxine.us/cdn/shop/files/KMLOGO26_fe955d37-fab1-4361-a3d0-01f2753a8504.png?v=1775239731&width=500" alt="Katerina Maxine" style="filter: brightness(0) invert(1);">
+  <div class="preloader__line"></div>
+  <div class="preloader__counter" id="preloaderCounter">0%</div>
+</div>
+
+<!-- ==========================================
+     NAVIGATION
+     ========================================== -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav__logo">
+    <img src="https://katerinamaxine.us/cdn/shop/files/KM_LOGO_WEB_6d666f25-a966-409e-a235-0a50d609add1.png?height=88&v=1774447594" alt="Katerina Maxine">
+  </a>
+  <ul class="nav__links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Bridal</a></li>
+    <li><a href="#">Press</a></li>
+    <li><a href="#">Journal</a></li>
+  </ul>
+  <a href="#" class="nav__cta">Shop Now</a>
+  <div class="nav__mobile-toggle" id="mobileToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- ==========================================
+     SECTION 1 - HERO
+     ========================================== -->
+<section class="hero">
+  <div class="hero__image-wrap">
+    <img src="https://katerinamaxine.us/cdn/shop/files/DSC06153_copy-5.jpg?v=1773254690&width=3840" alt="Katerina Maxine Collection">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <div class="hero__subtitle">Our Newest Collection</div>
+    <h1 class="hero__title"><em>Alliance</em> a Secret</h1>
+    <p class="hero__tagline">Heirloom Jewelry, Made to Order</p>
+    <div class="hero__cta">
+      <a href="#">Discover</a>
+    </div>
+  </div>
+  <div class="hero__scroll-indicator">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 2 - THE LINEAGE
+     ========================================== -->
+<section class="lineage">
+  <div class="lineage__inner">
+    <div class="lineage__images">
+      <div class="lineage__image-stack" id="lineageImages">
+        <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_mcoawwJArE1rd7d9lo1_540.jpg?v=1775243447&width=1200" alt="Katerina Maxine Heritage" class="active" data-index="0">
+        <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mp6qXIv71rn9uulo1_400.jpg?v=1775243822&width=1200" alt="Craftsmanship" data-index="1">
+        <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_mtomyrVUJ81rd7d9lo6_500.jpg?v=1775243895&width=1200" alt="The Atelier" data-index="2">
+        <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m18pv5jaR31rn9uulo2_1280.jpg?v=1775244051&width=1200" alt="Legacy" data-index="3">
+      </div>
+    </div>
+    <div class="lineage__text">
+      <div class="lineage__section-label">(01) THE LINEAGE</div>
+      <h2 class="lineage__heading reveal">A Heritage of <em>Extraordinary</em> Craft</h2>
+      
+      <div class="lineage__block" data-image="0">
+        <div class="lineage__block-year">New York, 1989</div>
+        <p class="lineage__block-text">A Russian family of master goldsmiths emigrated to America, carrying with them centuries of knowledge and a lineage that traces back to a duchess of the old empire.</p>
+      </div>
+      
+      <div class="lineage__block" data-image="1">
+        <div class="lineage__block-year">The Workshop</div>
+        <p class="lineage__block-text">Father Maxim, a master jeweler since the age of eight, founded the atelier. Each artisan is trained by hand, combining old-world techniques with exacting modern precision.</p>
+      </div>
+      
+      <div class="lineage__block" data-image="2">
+        <div class="lineage__block-year">The Craft</div>
+        <p class="lineage__block-text">Gold-backed silver, Big Three gemstones, old mine-cut diamonds, pink gold undersides. Each detail is a deliberate echo of Imperial Russian jewelry traditions.</p>
+      </div>
+      
+      <div class="lineage__rule"></div>
+      
+      <blockquote class="lineage__quote" data-image="3">
+        "From curated essentials to thoughtfully edited statement pieces, we create the foundation for a timeless jewelry collection with heirloom-quality pieces."
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 3 - MADE TO ORDER
+     ========================================== -->
+<section class="made-to-order">
+  <div class="mto__image" id="mtoImage">
+    <img src="https://katerinamaxine.us/cdn/shop/files/DSC06110_copy-2.jpg?height=1125&v=1774446723" alt="Made to Order">
+  </div>
+  <div class="mto__content">
+    <div class="mto__label">(02) BESPOKE</div>
+    <h2 class="mto__heading reveal">Made <em>to Order</em></h2>
+    <p class="mto__body reveal reveal-delay-1">Custom made heirlooms from bespoke bridal to one-of-a-kind forever pieces, handmade from start to finish by our skilled goldsmiths.</p>
+    <div class="mto__rule reveal reveal-delay-2"></div>
+    <div class="mto__steps reveal reveal-delay-2">
+      <div class="mto__step">
+        <span class="mto__step-num">i.</span>
+        <span class="mto__step-text">Private consultation to understand your vision</span>
+      </div>
+      <div class="mto__step">
+        <span class="mto__step-num">ii.</span>
+        <span class="mto__step-text">Bespoke design sketches and stone selection</span>
+      </div>
+      <div class="mto__step">
+        <span class="mto__step-num">iii.</span>
+        <span class="mto__step-text">Handcrafted in our New York atelier</span>
+      </div>
+      <div class="mto__step">
+        <span class="mto__step-num">iv.</span>
+        <span class="mto__step-text">Your heirloom, delivered with provenance</span>
+      </div>
+    </div>
+    <a href="#" class="btn-commission reveal reveal-delay-3">Begin Your Commission</a>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 4 - ELEVATED ESSENTIALS
+     ========================================== -->
+<section class="essentials">
+  <div class="essentials__header">
+    <div>
+      <div class="essentials__label">(03) THE COLLECTION</div>
+      <h2 class="essentials__title">Elevated <em>Essentials</em></h2>
+    </div>
+    <a href="#" class="essentials__view-all">View All Pieces</a>
+  </div>
+  <div class="products-scroll" id="productsScroll">
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/Untitleddesign_5.png?v=1646857126&width=800" alt="14k White Gold Diamond Huggies">
+        <img class="product-card__img-hover" src="https://katerinamaxine.us/cdn/shop/products/JPEGimage283.jpg?v=1646857126&width=800" alt="14k White Gold Diamond Huggies">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">14k White Gold Diamond Huggies</div>
+        <div class="product-card__price">$1,500</div>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/IMG_2218.jpg?v=1630681518&width=800" alt="14k White Gold Eternity Band">
+        <img class="product-card__img-hover" src="https://katerinamaxine.us/cdn/shop/products/IMG_2219.jpg?v=1630681518&width=800" alt="14k White Gold Eternity Band">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">14k White Gold Eternity Band with Round Diamonds</div>
+        <div class="product-card__price">$2,920</div>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/Untitleddesign-2022-05-04T152753.666.png?v=1651694783&width=800" alt="14k Yellow Gold Body Chain">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">14k Yellow Gold Body Chain with Diamonds</div>
+        <div class="product-card__price">$1,950</div>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/JPEGimage299.jpg?v=1647544709&width=800" alt="18k Bezel Set Necklace">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">18k White Gold Diamond By The Yard Necklace</div>
+        <div class="product-card__price">$4,125</div>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/Maximira9-03.jpg?v=1630596472&width=800" alt="Emerald and Diamond Ring">
+        <img class="product-card__img-hover" src="https://katerinamaxine.us/cdn/shop/products/Maximira9-04.jpg?v=1630596472&width=800" alt="Emerald and Diamond Ring">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">7 Stone Emerald and Pear Shape Diamond Ring</div>
+        <div class="product-card__price">$23,200</div>
+      </div>
+    </div>
+    
+    <div class="product-card">
+      <div class="product-card__image">
+        <img src="https://katerinamaxine.us/cdn/shop/products/Untitleddesign_12.png?v=1646936811&width=800" alt="Angel Wing Earrings">
+        <img class="product-card__img-hover" src="https://katerinamaxine.us/cdn/shop/products/18_2.jpg?v=1671738472&width=800" alt="Angel Wing Earrings">
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Angel Wing Earrings with Diamonds</div>
+        <div class="product-card__price">$19,375</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 5 - COLLECTIONS
+     ========================================== -->
+<section class="collections">
+  <div class="collections__header">
+    <div class="collections__label">SHOP BY</div>
+    <h2 class="collections__title"><em>Collections</em></h2>
+  </div>
+  <div class="collections__grid">
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/files/ScreenShot2024-07-25at3.07.21PM.png?v=1721934860&width=1200" alt="Bracelets">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Bracelets</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/products/024.jpg?v=1668098739&width=1200" alt="Bridal">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Bridal</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/collections/Group_76.png?v=1774372116&width=1200" alt="Earrings">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Earrings</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/files/ScreenShot2024-07-25at2.25.51PM.png?v=1721932391&width=1200" alt="Necklaces">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Necklaces</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/products/Untitleddesign-2022-04-29T151528.365.png?v=1651260416&width=1200" alt="Rings">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Rings</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+    <a href="#" class="collection-panel">
+      <img src="https://katerinamaxine.us/cdn/shop/files/ScreenShot2024-10-24at4.17.14PM.png?v=1729801129&width=1200" alt="Body Jewelry">
+      <div class="collection-panel__overlay">
+        <div class="collection-panel__name">Body Jewelry</div>
+        <div class="collection-panel__count">Explore Collection</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 6 - THE ATELIER
+     ========================================== -->
+<section class="atelier" id="atelier">
+  <div class="atelier__bg" id="atelierBg">
+    <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mp0vcgKt1rn9uulo1_400.jpg?v=1775244029&width=1920" alt="Atelier" class="active">
+    <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mom41BLd1rn9uulo1_500.jpg?v=1775244545&width=1920" alt="Crafting">
+    <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mokjUIki1rn9uulo1_400.jpg?v=1775244969&width=1920" alt="Detail">
+    <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mp2oGfnp1rn9uulo1_500.jpg?v=1775244997&width=1920" alt="Gold">
+  </div>
+  <div class="atelier__overlay"></div>
+  <div class="atelier__content">
+    <div class="atelier__label">(04) THE ATELIER</div>
+    <h2 class="atelier__heading">Every Piece Begins and Ends in <em>the Hands</em> of Our Goldsmiths</h2>
+    <p class="atelier__body">"We combine old world crafting techniques with modern technology. Each artisan is carefully selected and trained, ensuring a level of craftsmanship that honours our heritage."</p>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 7 - PRESS
+     ========================================== -->
+<section class="press">
+  <div class="press__label">As Featured In</div>
+  <div class="press__marquee">
+    <div class="press__marquee-inner">
+      <span>JCK Magazine</span>
+      <span class="dot">&#9670;</span>
+      <span>Luxury Prive New York</span>
+      <span class="dot">&#9670;</span>
+      <span>The Pierre Hotel</span>
+      <span class="dot">&#9670;</span>
+      <span>New York Diamond District</span>
+      <span class="dot">&#9670;</span>
+      <span>Bal Harbour</span>
+      <span class="dot">&#9670;</span>
+      <span>JCK Magazine</span>
+      <span class="dot">&#9670;</span>
+      <span>Luxury Prive New York</span>
+      <span class="dot">&#9670;</span>
+      <span>The Pierre Hotel</span>
+      <span class="dot">&#9670;</span>
+      <span>New York Diamond District</span>
+      <span class="dot">&#9670;</span>
+      <span>Bal Harbour</span>
+      <span class="dot">&#9670;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 8 - EDITORIAL IMAGES
+     ========================================== -->
+<section class="editorial">
+  <div class="editorial__grid">
+    <div class="editorial__item">
+      <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_mcoawwJArE1rd7d9lo1_540.jpg?v=1775243447&width=800" alt="Editorial 1">
+    </div>
+    <div class="editorial__item">
+      <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m18pv5jaR31rn9uulo2_1280.jpg?v=1775244051&width=800" alt="Editorial 2">
+    </div>
+    <div class="editorial__item">
+      <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_m0mp6qXIv71rn9uulo1_400.jpg?v=1775243822&width=800" alt="Editorial 3">
+    </div>
+    <div class="editorial__item">
+      <img src="https://katerinamaxine.us/cdn/shop/files/tumblr_mtomyrVUJ81rd7d9lo6_500.jpg?v=1775243895&width=800" alt="Editorial 4">
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 9 - FOOTER
+     ========================================== -->
+<footer class="footer">
+  <img class="footer__logo" src="https://katerinamaxine.us/cdn/shop/files/KMLOGO26_fe955d37-fab1-4361-a3d0-01f2753a8504.png?v=1775239731&width=500" alt="Katerina Maxine">
+  <p class="footer__heading">Join us for first access.</p>
+  <div class="footer__email-form">
+    <input type="email" class="footer__email-input" placeholder="YOUR EMAIL ADDRESS">
+    <button class="footer__email-submit">Subscribe</button>
+  </div>
+  <div class="footer__rule"></div>
+  <div class="footer__links">
+    <a href="#">Rings</a>
+    <a href="#">Necklaces</a>
+    <a href="#">Bracelets</a>
+    <a href="#">Earrings</a>
+    <a href="#">Bridal</a>
+    <a href="#">Body Jewelry</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">&copy; 2026 Katerina Maxine</span>
+    <span class="footer__location">New York</span>
+  </div>
+</footer>
+
+<!-- ==========================================
+     JAVASCRIPT
+     ========================================== -->
+<script>
+(function() {
+
+  // ========== PRELOADER ==========
+  let progress = 0;
+  const counter = document.getElementById('preloaderCounter');
+  const preloader = document.getElementById('preloader');
+  
+  const preloaderInterval = setInterval(() => {
+    progress += Math.random() * 15;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(preloaderInterval);
+      counter.textContent = '100%';
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        document.getElementById('mainNav').classList.add('visible');
+      }, 600);
+    }
+    counter.textContent = Math.floor(progress) + '%';
+  }, 200);
+
+  // ========== NAVIGATION SCROLL ==========
+  const nav = document.getElementById('mainNav');
+  let lastScroll = 0;
+  
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 100) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = currentScroll;
+  });
+
+  // ========== SCROLL REVEAL ==========
+  const revealElements = document.querySelectorAll('.reveal, .lineage__block, .lineage__quote');
+  
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // ========== LINEAGE IMAGE SWAP ON SCROLL ==========
+  const lineageBlocks = document.querySelectorAll('.lineage__block, .lineage__quote');
+  const lineageImages = document.querySelectorAll('#lineageImages img');
+  
+  const imageSwapObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const targetIndex = entry.target.getAttribute('data-image');
+        if (targetIndex !== null) {
+          lineageImages.forEach(img => img.classList.remove('active'));
+          const target = document.querySelector(`#lineageImages img[data-index="${targetIndex}"]`);
+          if (target) target.classList.add('active');
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  lineageBlocks.forEach(block => imageSwapObserver.observe(block));
+
+  // ========== MADE TO ORDER IMAGE PARALLAX ==========
+  const mtoImage = document.getElementById('mtoImage');
+  const mtoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.2 });
+  
+  if (mtoImage) mtoObserver.observe(mtoImage);
+
+  // ========== ATELIER SECTION ==========
+  const atelier = document.getElementById('atelier');
+  const atelierObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  if (atelier) atelierObserver.observe(atelier);
+
+  // ========== ATELIER BG IMAGE CYCLE ==========
+  const atelierBgImages = document.querySelectorAll('#atelierBg img');
+  let atelierIndex = 0;
+  
+  setInterval(() => {
+    atelierBgImages[atelierIndex].classList.remove('active');
+    atelierIndex = (atelierIndex + 1) % atelierBgImages.length;
+    atelierBgImages[atelierIndex].classList.add('active');
+  }, 4000);
+
+  // ========== PRODUCT SCROLL DRAG ==========
+  const scrollContainer = document.getElementById('productsScroll');
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  scrollContainer.addEventListener('mousedown', (e) => {
+    isDown = true;
+    scrollContainer.style.cursor = 'grabbing';
+    startX = e.pageX - scrollContainer.offsetLeft;
+    scrollLeft = scrollContainer.scrollLeft;
+  });
+
+  scrollContainer.addEventListener('mouseleave', () => {
+    isDown = false;
+    scrollContainer.style.cursor = 'grab';
+  });
+
+  scrollContainer.addEventListener('mouseup', () => {
+    isDown = false;
+    scrollContainer.style.cursor = 'grab';
+  });
+
+  scrollContainer.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scrollContainer.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scrollContainer.scrollLeft = scrollLeft - walk;
+  });
+
+})();
+</script>
+
+</body>
+</html>
